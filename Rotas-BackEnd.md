@@ -143,7 +143,7 @@ ou
 
 ## Procurar comandas finalizadas
 - Tipo: `GET`
-- Endpoint: `/comandas/active`
+- Endpoint: `/comandas/finished`
 - Exemplo de retorno:
 ```
 [
