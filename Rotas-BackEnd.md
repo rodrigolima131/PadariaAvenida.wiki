@@ -107,7 +107,7 @@ ou
 ```
 {
     "set": "nome = 'João Foo Bar Editado'",
-    "where": "id = 1"
+    "where": "ID = 1"
 }
 ```
 - Retorno: Se a operação tiver sucesso, o retorno sera `Status 200`, com um json padrão `{"ok": true}`
