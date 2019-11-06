@@ -14,7 +14,7 @@ As rotas com método get, devem ser apenas chamadas. Em sua maioria, irão retor
 ## Adicionar novo cliente
 - Tipo: `POST`
 - Endpoint: `/cliente/add`
-- Json: `NOME (STRING)`, `CPF (STRING)`, `TELEFONE (STRING)`
+- Json: `NOME (STRING)`, `CPF (STRING)`, `TELEFONE (STRING) (OPCIONAL)`
 ```
 {
     "nome": "Nome do Cliente",
