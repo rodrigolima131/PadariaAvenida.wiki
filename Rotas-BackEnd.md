@@ -103,7 +103,7 @@ ou
 ## Editar Cliente
 
 - Tipo: `POST`
-- Endpoint: `/cliente/del`
+- Endpoint: `/cliente/edit`
 - Json: `set (String)`, where (String)
 ```
 {
