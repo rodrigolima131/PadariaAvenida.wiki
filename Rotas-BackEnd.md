@@ -99,7 +99,7 @@ ou
 ```
 - Retorno: Se a operação tiver sucesso, o retorno sera `Status 200`, com um json padrão `{"ok": true}`
 
-## Editar Cliente (
+## Editar Cliente
 
 - Tipo: `POST`
 - Endpoint: `/cliente/del`
