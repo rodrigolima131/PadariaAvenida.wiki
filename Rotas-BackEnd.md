@@ -8,6 +8,7 @@ As rotas com método get, devem ser apenas chamadas. Em sua maioria, irão retor
 
 # Indíce
 - [Clientes](#Clientes)
+- [Comandas](#Comandas)
 
 
 # Clientes
@@ -108,6 +109,76 @@ ou
 {
     "set": "nome = 'João Foo Bar Editado'",
     "where": "ID = 1"
+}
+```
+- Retorno: Se a operação tiver sucesso, o retorno sera `Status 200`, com um json padrão `{"ok": true}`
+
+# Comandas
+## Procurar comandas ativas
+- Tipo: `GET`
+- Endpoint: `/comandas/active`
+- Exemplo de retorno:
+```
+[
+    {
+        "ID": 1,
+        "cliente_id": 1,
+        "data_comanda": "2019-11-05",
+        "fim": null,
+        "inicio": "2019-11-05 22:12:17.346862",
+        "nome": "João Foo Bar",
+        "total": 21.7
+    },
+    {
+        "ID": 2,
+        "cliente_id": 2,
+        "data_comanda": "2019-11-06",
+        "fim": null,
+        "inicio": "2019-11-06 03:02:32.700542",
+        "nome": "Ana Foo Bar",
+        "total": 0
+    }
+]
+```
+
+## Procurar comandas finalizadas
+- Tipo: `GET`
+- Endpoint: `/comandas/active`
+- Exemplo de retorno:
+```
+[
+    {
+        "ID": 1,
+        "cliente_id": 1,
+        "data_comanda": "2019-11-05",
+        "fim": "2019-11-06 03:05:41.971060",
+        "inicio": "2019-11-05 22:12:17.346862",
+        "nome": "João Foo Bar",
+        "total": 21.7
+    }
+]
+```
+
+## Iniciar nova comanda
+
+- Tipo: `POST`
+- Endpoint: `/comandas/start`
+- Json: `cliente_id (Inteiro)`
+```
+{
+    "cliente_id": 2
+}
+```
+- Retorno: Se a operação tiver sucesso, o retorno sera `Status 200`, com um json padrão `{"ok": true}`
+
+## Finalizar comanda
+
+- Tipo: `POST`
+- Endpoint: `/comandas/finish`
+- Json: `cliente_id (Inteiro)`
+```
+{
+    "cliente_id": 2
 }
 ```
 - Retorno: Se a operação tiver sucesso, o retorno sera `Status 200`, com um json padrão `{"ok": true}`
