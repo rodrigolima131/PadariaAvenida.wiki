@@ -24,6 +24,15 @@ As rotas com método get, devem ser apenas chamadas. Em sua maioria, irão retor
 ```
 - Retorno: Se a operação tiver sucesso, o retorno sera `Status 200`, com um json padrão `{"ok": true}`
 
+`cpf` é chave única. Caso tentar adicionar um mesmo `cpf` 2 vezes, será retornado `status 404` com json:
+```
+{
+    "error":404, 
+    "message":"Cliente já adicionado."
+}
+```
+
+
 ## Recuperar todos clientes da base
 - Tipo: `GET`
 - Endpoint: `/cliente/all`
@@ -86,6 +95,19 @@ ou
 ```
 {
     "ID": 1
+}
+```
+- Retorno: Se a operação tiver sucesso, o retorno sera `Status 200`, com um json padrão `{"ok": true}`
+
+## Editar Cliente (
+
+- Tipo: `POST`
+- Endpoint: `/cliente/del`
+- Json: `set (String)`, where (String)
+```
+{
+    "set": "nome = 'João Foo Bar Editado'",
+    "where": "id = 1"
 }
 ```
 - Retorno: Se a operação tiver sucesso, o retorno sera `Status 200`, com um json padrão `{"ok": true}`
