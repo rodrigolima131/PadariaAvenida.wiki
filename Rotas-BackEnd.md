@@ -1,4 +1,4 @@
-#Motivação
+# Motivação
 
 Abaixo seguem as rotas, como devem ser chamadas, e o retorno esperado.
 
@@ -22,3 +22,70 @@ As rotas com método get, devem ser apenas chamadas. Em sua maioria, irão retor
     "telefone": "(11) 4444-4444"
 }
 ```
+- Retorno: Se a operação tiver sucesso, o retorno sera `Status 200`, com um json padrão `{"ok": true}`
+
+## Recuperar todos clientes da base
+- Tipo: `GET`
+- Endpoint: `/cliente/all`
+- Exemplo de retorno:
+```
+[
+    {
+        "ID": 1,
+        "nome": "João Foo Bar",
+        "telefone": "(11) 4444-0000"
+    },
+    {
+        "ID": 2,
+        "nome": "Ana Foo Bar",
+        "telefone": "(11) 4444-0013"
+    },
+    {
+        "ID": 3,
+        "nome": "Sidnei Foo Bar",
+        "telefone": "(11) 4444-0025"
+    },
+    {
+        "ID": 4,
+        "nome": "Abdu Sala",
+        "telefone": "(11) 4444-0011"
+    }
+]
+```
+
+## Procurar um único cliente (Normalmente pelo CPF)
+- Tipo: `POST`
+- Endpoint: `/cliente/find`
+- Json: `where (STRING)`
+```
+{
+    "where": "cpf = '123.456.789-00'"
+}
+```
+ou
+```
+{
+    "where": "nome = 'João Foo Bar'"
+}
+```
+- Exemplo retorno:
+```
+{
+    "ID": 1,
+    "cpf": "123.456.789-00",
+    "nome": "João Foo Bar",
+    "telefone": "(11) 4444-0000"
+}
+```
+
+
+## Deletar um cliente
+- Tipo: `POST`
+- Endpoint: `/cliente/del`
+- Json: `ID (INTEIRO)`
+```
+{
+    "ID": 1
+}
+```
+- Retorno: Se a operação tiver sucesso, o retorno sera `Status 200`, com um json padrão `{"ok": true}`
