@@ -257,7 +257,7 @@ OBS.: a `data` é **OPCIONAL**. Caso não for passado nada, o valor default ser�
 Adiciona um novo produto no banco de dados. Ao adicionar um produto, automaticamente este será incluso ao estoque, com quantidade 0.
 
 - Tipo: `POST`
-- Endpoint: `/comandas/edit`
+- Endpoint: `/produto/add`
 - Json: `produto (String), valor (Double), unidade(STRING)`
 
 Exemplo 1:
