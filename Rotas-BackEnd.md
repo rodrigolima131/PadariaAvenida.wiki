@@ -141,6 +141,31 @@ ou
 ]
 ```
 
+## Procurar comanda ativa pelo cliente_id
+
+- Tipo: `POST`
+- Endpoint: `/comandas/find_by_user_id`
+- Json: `cliente_id (Inteiro)`
+```
+{
+    "cliente_id": 2
+}
+```
+- Retorno exista comanda ativa:
+```
+{
+    "ID": 2,
+    "cliente_id": 2,
+    "data_comanda": "2019-11-06",
+    "fim": null,
+    "inicio": "2019-11-06 03:02:32.700542"
+}
+```
+- retorno caso este cliente não tenha comanda ativa:
+```
+{}
+```
+
 ## Procurar comandas finalizadas
 - Tipo: `GET`
 - Endpoint: `/comandas/finished`
@@ -182,3 +207,31 @@ ou
 }
 ```
 - Retorno: Se a operação tiver sucesso, o retorno sera `Status 200`, com um json padrão `{"ok": true}`
+
+## Pegar valor total comanda por ID da comanda
+
+- Tipo: `POST`
+- Endpoint: `/comandas/total`
+- Json: `comanda_id (Inteiro)`
+```
+{
+    "comanda_id": 2
+}
+```
+- Retorno: `{"total": 100.00}`
+
+## Deletar comanda
+
+- Tipo: `POST`
+- Endpoint: `/comandas/delete`
+- Json: `cliente_id (Inteiro), data (STRING) [FORMATO UTC -> yyyy-MM-dd]`
+
+OBS.: a `data` é **OPCIONAL**. Caso não for passado nada, o valor default será o dia atual.
+```
+{
+    "cliente_id": 2,
+    "data": "2019-11-05"
+}
+```
+- Retorno: Se a operação tiver sucesso, o retorno sera `Status 200`, com um json padrão `{"ok": true}`
+
