@@ -235,3 +235,15 @@ OBS.: a `data` é **OPCIONAL**. Caso não for passado nada, o valor default ser�
 ```
 - Retorno: Se a operação tiver sucesso, o retorno sera `Status 200`, com um json padrão `{"ok": true}`
 
+## Editar comanda (Depreciada, pois acredito não ser necessário usar em produção [outras rotas manipulam melhor o banco], usar apenas para testes)
+
+- Tipo: `POST`
+- Endpoint: `/comandas/edit`
+- Json: `set (String)`, where (String)
+```
+{
+    "set": "fim =  '2019-11-06 03:05:41.971060'",
+    "where": "ID = 1"
+}
+```
+- Retorno: Se a operação tiver sucesso, o retorno sera `Status 200`, com um json padrão `{"ok": true}`
