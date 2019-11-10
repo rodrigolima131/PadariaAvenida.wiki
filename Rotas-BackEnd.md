@@ -338,7 +338,7 @@ Exemplo 4:
 Pode ser usado na busca para adicionar a comanda
 
 - Tipo: `POST`
-- Endpoint: `produto/like`
+- Endpoint: `/produto/like`
 - Json: `produto (String)`
 
 ```
