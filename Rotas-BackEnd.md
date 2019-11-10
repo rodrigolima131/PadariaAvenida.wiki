@@ -279,20 +279,22 @@ Exemplo 2:
 ```
 
 Exemplo 3:
+```
 {
     "produto": "Bala Fini",
     "valor": 5.50,
     "unidade": "pacote"
 }
+```
 
 Exemplo 4:
-
+```
 {
     "produto": "Pão Francês",
     "valor": 14.30,
     "unidade": "Kg"
 }
-
+```
 
 - Retorno: Se a operação tiver sucesso, o retorno sera `Status 200`, com um json padrão `{"ok": true}`
 
