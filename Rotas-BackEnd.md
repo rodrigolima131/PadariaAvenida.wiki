@@ -9,6 +9,7 @@ As rotas com método get, devem ser apenas chamadas. Em sua maioria, irão retor
 # Indíce
 - [Clientes](#Clientes)
 - [Comandas](#Comandas)
+- [Produtos](#Produtos)
 
 
 # Clientes
@@ -246,6 +247,148 @@ OBS.: a `data` é **OPCIONAL**. Caso não for passado nada, o valor default ser�
 {
     "set": "fim =  '2019-11-06 03:05:41.971060'",
     "where": "ID = 1"
+}
+```
+- Retorno: Se a operação tiver sucesso, o retorno sera `Status 200`, com um json padrão `{"ok": true}`
+
+# Produtos
+## Adicionar Produto
+
+Adiciona um novo produto no banco de dados. Ao adicionar um produto, automaticamente este será incluso ao estoque, com quantidade 0.
+
+- Tipo: `POST`
+- Endpoint: `/comandas/edit`
+- Json: `produto (String), valor (Double), unidade(STRING)`
+
+Exemplo 1:
+```
+{
+    "produto": "Pão de queijo",
+    "valor": 10.30,
+    "unidade": "unidade"
+}
+```
+
+Exemplo 2:
+```
+{
+    "produto": "Saco de farinha 5 kg",
+    "valor": 30.55,
+    "unidade": "saco"
+}
+```
+
+Exemplo 3:
+{
+    "produto": "Bala Fini",
+    "valor": 5.50,
+    "unidade": "pacote"
+}
+
+Exemplo 4:
+
+{
+    "produto": "Pão Francês",
+    "valor": 14.30,
+    "unidade": "Kg"
+}
+
+
+- Retorno: Se a operação tiver sucesso, o retorno sera `Status 200`, com um json padrão `{"ok": true}`
+
+
+# Procurar todos produtos da base
+
+- Tipo: `GET`
+- Endpoint: `/produtos/all`
+- Exemplo de retorno:
+```
+[
+    {
+        "ID": 1,
+        "produto": "Coca-Cola 2l",
+        "unidade": "Unidade",
+        "valor": 10.5
+    },
+    {
+        "ID": 2,
+        "produto": "Pão Francês",
+        "unidade": "Kg",
+        "valor": 9.4
+    },
+    {
+        "ID": 3,
+        "produto": "Pão de queijo",
+        "unidade": "unidade",
+        "valor": 10.3
+    },
+    {
+        "ID": 4,
+        "produto": "Bala Fini",
+        "unidade": "pacote",
+        "valor": 5.5
+    }
+]
+```
+
+## Procurar produto por uma substring
+
+Pode ser usado na busca para adicionar a comanda
+
+- Tipo: `POST`
+- Endpoint: `produto/like`
+- Json: `produto (String)`
+
+```
+{
+    "produto": "bala"
+}
+```
+
+- Retorno :
+```
+[
+    {
+        "ID": 4,
+        "produto": "Bala Fini",
+        "unidade": "pacote",
+        "valor": 5.5
+    },
+    {
+        "ID": 5,
+        "produto": "Bala Yougurte",
+        "unidade": "unidade",
+        "valor": 0.2
+    }
+]
+```
+
+- Retorno sem produtos similares a busca:
+```
+[]
+```
+
+## Deletar produto
+
+- Tipo: `POST`
+- Endpoint: `/produto/del`
+- Json: `produto_id (Integer)`
+```
+{
+    "produto_id": 3
+}
+```
+- Retorno: Se a operação tiver sucesso, o retorno sera `Status 200`, com um json padrão `{"ok": true}`
+
+## Editar produto
+
+- Tipo: `POST`
+- Endpoint: `/produto/edit`
+- Json: `query (String), where(String)`
+```
+{
+    "query": "produto = 'Bala Fini Pacote'",
+    "where": "ID = 4"
 }
 ```
 - Retorno: Se a operação tiver sucesso, o retorno sera `Status 200`, com um json padrão `{"ok": true}`
