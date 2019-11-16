@@ -10,6 +10,8 @@ As rotas com método get, devem ser apenas chamadas. Em sua maioria, irão retor
 - [Clientes](#Clientes)
 - [Comandas](#Comandas)
 - [Produtos](#Produtos)
+- [PEDIDOS COMANDAS](#Pedidoscomandas)
+- [ESTOQUE](#Estoque)
 
 
 # Clientes
@@ -394,3 +396,124 @@ Pode ser usado na busca para adicionar a comanda
 }
 ```
 - Retorno: Se a operação tiver sucesso, o retorno sera `Status 200`, com um json padrão `{"ok": true}`
+
+
+# PEDIDOS COMANDAS
+## Inserir produtos na comanda
+
+- Tipo: `POST`
+- Endpoint: `/pedido/add_produto`
+- Json: `comanda_id (Integer), produto_id(Integer), quantidade(Integer)`
+```
+{
+    "comanda_id": 56,
+    "produto_id": 6,
+    "quantidade": 1
+}
+```
+- Retorno: Se a operação tiver sucesso, o retorno sera `Status 200`, com um json padrão `{"ok": true}`
+
+## Remover produtos da comanda
+
+- Tipo: `POST`
+- Endpoint: `/pedido/remove_produto`
+- Json: `comanda_id (Integer), produto_id(Integer)`
+```
+{
+    "comanda_id": 56,
+    "produto_id": 6
+}
+```
+- Retorno: Se a operação tiver sucesso, o retorno sera `Status 200`, com um json padrão `{"ok": true}`
+
+## Editar pedidos na comanda
+
+- Tipo: `POST`
+- Endpoint: `/pedido/edit_pedido`
+- Json: `query (string), where(String)`
+```
+{
+    "query": "quantidade = 5",
+    "where": "comanda_id = 56 and produto_id = 6"
+}
+```
+- Retorno: Se a operação tiver sucesso, o retorno sera `Status 200`, com um json padrão `{"ok": true}`
+
+
+# ESTOQUE
+## Adicionar Produto ao estoque
+
+Sempre que for adicionado um produto pelo endpoint `/produto/add`, será automaticamente incluso ao estoque com quantidade = 0.
+
+## Editar Estoque
+
+- Tipo: `POST`
+- Endpoint: `/estoque/edit`
+- Json: `produto_id (Integer), quantidade(Integer)`
+```
+{
+    "produto_id": 2,
+    "quantidade": 300
+}
+```
+- Retorno: Se a operação tiver sucesso, o retorno sera `Status 200`, com um json padrão `{"ok": true}`
+
+## Procurar todos produtos no estoque
+
+- Tipo: `GET`
+- Endpoint: `/estoque/all`
+- Exemplo de retorno:
+```
+[
+    {
+        "ID": 1,
+        "produto": "Coca-Cola 2l",
+        "produto_id": 1,
+        "quantidade": 300
+    },
+    {
+        "ID": 2,
+        "produto": "Pão Francês",
+        "produto_id": 2,
+        "quantidade": 301
+    },
+    {
+        "ID": 3,
+        "produto": "Pão de queijo",
+        "produto_id": 3,
+        "quantidade": 0
+    },
+    {
+        "ID": 4,
+        "produto": "Bala Fini Pacote",
+        "produto_id": 4,
+        "quantidade": 0
+    },
+    {
+        "ID": 5,
+        "produto": "Bala Yougurte",
+        "produto_id": 5,
+        "quantidade": 0
+    }
+]
+```
+
+## Visualizar um único produto no estoque
+
+- Tipo: `POST`
+- Endpoint: `/estoque/view_product`
+- Json: `produto_id (Integer)`
+```
+{
+    "produto_id": 2
+}
+```
+- Retorno: 
+
+```
+{
+    "produto": "Coca-Cola 2l",
+    "produto_id": 1,
+    "quantidade": 300
+}
+```
