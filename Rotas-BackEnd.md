@@ -299,7 +299,7 @@ Exemplo 4:
 - Retorno: Se a operação tiver sucesso, o retorno sera `Status 200`, com um json padrão `{"ok": true}`
 
 
-# Procurar todos produtos da base
+## Procurar todos produtos da base
 
 - Tipo: `GET`
 - Endpoint: `/produtos/all`
