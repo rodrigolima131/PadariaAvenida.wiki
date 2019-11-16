@@ -10,8 +10,8 @@ As rotas com método get, devem ser apenas chamadas. Em sua maioria, irão retor
 - [Clientes](#Clientes)
 - [Comandas](#Comandas)
 - [Produtos](#Produtos)
-- [PEDIDOS COMANDAS](#Pedidoscomandas)
-- [ESTOQUE](#Estoque)
+- [Pedidos Comandas](#Pedidoscomandas)
+- [Estoque](#Estoque)
 
 
 # Clientes
