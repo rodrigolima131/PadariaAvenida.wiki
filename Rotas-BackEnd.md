@@ -10,7 +10,7 @@ As rotas com método get, devem ser apenas chamadas. Em sua maioria, irão retor
 - [Clientes](#Clientes)
 - [Comandas](#Comandas)
 - [Produtos](#Produtos)
-- [Pedidos Comandas](#Pedidoscomandas)
+- [Pedidos Comandas](#pedidos-comandas)
 - [Estoque](#Estoque)
 
 
@@ -398,7 +398,7 @@ Pode ser usado na busca para adicionar a comanda
 - Retorno: Se a operação tiver sucesso, o retorno sera `Status 200`, com um json padrão `{"ok": true}`
 
 
-# PEDIDOS COMANDAS
+# Pedidos Comandas
 ## Inserir produtos na comanda
 
 - Tipo: `POST`
@@ -440,7 +440,7 @@ Pode ser usado na busca para adicionar a comanda
 - Retorno: Se a operação tiver sucesso, o retorno sera `Status 200`, com um json padrão `{"ok": true}`
 
 
-# ESTOQUE
+# Estoque
 ## Adicionar Produto ao estoque
 
 Sempre que for adicionado um produto pelo endpoint `/produto/add`, será automaticamente incluso ao estoque com quantidade = 0.
