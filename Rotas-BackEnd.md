@@ -399,6 +399,40 @@ Pode ser usado na busca para adicionar a comanda
 
 
 # Pedidos Comandas
+## Procurar pedidos inseridos em uma comanda
+- Tipo: `POST`
+- Endpoint: `/pedido/produtos_comanda`
+- Json: `comanda_id (Integer)`
+```
+{
+    "comanda_id": 27
+}
+```
+- Exemplo de retorno:
+```
+[
+    {
+        "ID": 1,
+        "comanda_id": 27,
+        "produto": "Coca-Cola 2l",
+        "produto_id": 1,
+        "quantidade": 1.0,
+        "unidade": "Unidade",
+        "valor": 10.5
+    },
+    {
+        "ID": 2,
+        "comanda_id": 27,
+        "produto": "Pão Francês",
+        "produto_id": 2,
+        "quantidade": 3.0,
+        "unidade": "Kg",
+        "valor": 9.4
+    }
+]
+```
+
+
 ## Inserir produtos na comanda
 
 - Tipo: `POST`
